@@ -498,18 +498,16 @@
         <div id="itemList" class="item-list"></div>
     </div>
 
-    <!-- Firebase Cloud Integration -->
+    <!-- Firebase Realtime Database Integration -->
     <script type="module">
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
         import {
 
-            getFirestore, collection, onSnapshot, addDoc, doc, updateDoc, deleteDoc
+            getDatabase, ref, onValue, push, update, remove
 
-        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-        // Your provided Firebase credentials
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         const firebaseConfig = {
 
@@ -533,25 +531,31 @@
 
         const app = initializeApp(firebaseConfig);
 
-        const db = getFirestore(app);
+        const db = getDatabase(app);
 
-        const inventoryCol = collection(db, "inventory");
+        const inventoryRef = ref(db, 'inventory');
 
         let groceryList = [];
 
         let currentFilter = 'All';
 
-        // Listen for real-time changes from cloud database
+        // Listen live to Realtime Database changes
 
-        onSnapshot(inventoryCol, (snapshot) => {
+        onValue(inventoryRef, (snapshot) => {
 
-            groceryList = snapshot.docs.map(doc => ({
+            const data = snapshot.val();
 
-                id: doc.id,
+            groceryList = [];
 
-                ...doc.data()
+            if (data) {
 
-            }));
+                Object.keys(data).forEach(id => {
+
+                    groceryList.push({ id, ...data[id] });
+
+                });
+
+            }
 
             renderList();
 
@@ -615,11 +619,11 @@
 
                 const newQty = Math.round((existingItem.quantity + quantity) * 100) / 100;
 
-                await updateDoc(doc(db, "inventory", existingItem.id), { quantity: newQty });
+                await update(ref(db, `inventory/${existingItem.id}`), { quantity: newQty });
 
             } else {
 
-                await addDoc(inventoryCol, { name, quantity, unit, category });
+                await push(inventoryRef, { name, quantity, unit, category });
 
             }
 
@@ -639,13 +643,13 @@
 
             if (newQty < 0) newQty = 0;
 
-            await updateDoc(doc(db, "inventory", id), { quantity: newQty });
+            await update(ref(db, `inventory/${id}`), { quantity: newQty });
 
         };
 
         window.deleteItem = async function (id) {
 
-            await deleteDoc(doc(db, "inventory", id));
+            await remove(ref(db, `inventory/${id}`));
 
         };
 
@@ -679,7 +683,7 @@
 
                 else if (item.unit === 'pack') addQty = 2;
 
-                await updateDoc(doc(db, "inventory", item.id), {
+                await update(ref(db, `inventory/${item.id}`), {
 
                     quantity: item.quantity + addQty
 
@@ -819,6 +823,7 @@
 
         });
     </script>
+
 
 </body>
 
