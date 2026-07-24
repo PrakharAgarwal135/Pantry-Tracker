@@ -3,9 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pantry Tracker</title>
-    <!-- Link External CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pantry Pal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,55 +17,111 @@
         Internet Nahi hai BHADWE.
     </div>
 
-    <div class="container">
-        <h1>Bhul na jana SANYAM ke hath ka Khana</h1>
+    <div class="app">
 
-        <!-- Add Item Form -->
-        <div class="add-form">
-            <div class="form-row">
-                <input type="text" id="itemNameInput" placeholder="Item (e.g. Tomato, Besan, Tea...)"
-                    autocomplete="off">
-                <select id="categorySelect">
-                    <option value="Vegetables">Vegetables</option>
-                    <option value="Pantry">Pantry / Staples</option>
-                    <option value="Spices">Spices</option>
-                    <option value="Dairy">Dairy</option>
-                    <option value="Other">Other</option>
-                </select>
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="brand">
+                <!-- <span class="brand-icon">🥫</span> -->
+                <img src="images/jal.jpg" alt="Brand Logo" class="brand-icon">
+
+                <div class="brand-text">
+                    <h1>RasoiGhar</h1>
+                    <p class="brand-sub"><span id="locationLabel">Bhul na Jana</span> · <span id="dbLabel">SANYAM ka
+                            Khana</span> · <span id="connStatus" class="conn-dot">Connecting…</span> · <span
+                            id="clock"></span></p>
+                </div>
             </div>
-            <div class="form-row">
-                <input type="number" id="itemQtyInput" placeholder="Qty" value="1" min="0" step="any" style="flex:1;">
-                <select id="unitSelect" style="flex:1;">
-                    <option value="pcs">pcs (count)</option>
-                    <option value="g">g (grams)</option>
-                    <!-- <option value="kg">kg</option> -->
-                    <option value="pack">pack</option>
-                    <option value="L">L</option>
-                </select>
-                <button class="btn-add" id="btnAdd">Add Item</button>
-            </div>
-        </div>
+            <nav class="top-tabs" id="topTabs">
+                <button class="top-tab active" data-view="dashboard">Dashboard</button>
+                <!-- <button class="top-tab" data-view="inventory">Inventory</button> -->
+                <!-- <button class="top-tab" data-view="shopping">Shopping List <span class="tab-count"
+                        id="shopCount">0</span></button> -->
+                <!-- <button class="top-tab" data-view="categories">Categories</button> -->
+            </nav>
+        </header>
 
-        <!-- Category Filter Tabs -->
-        <div class="filter-tabs" id="filterTabs">
-            <button class="tab-btn active" data-filter="All">All</button>
-            <button class="tab-btn" data-filter="Vegetables">Vegetables</button>
-            <button class="tab-btn" data-filter="Pantry">Pantry / Staples</button>
-            <button class="tab-btn" data-filter="Spices">Spices</button>
-            <button class="tab-btn" data-filter="Dairy">Dairy</button>
-            <button class="tab-btn shopping-tab" data-filter="Shopping">🛒 Shopping List</button>
-        </div>
+        <main class="main-area">
 
-        <!-- Inventory Container -->
-        <!-- <div id="shoppingHeader" style="display: none;">
-            <button class="restock-all-btn" id="btnRestock">✅ Restock All Shopping Items</button>
-        </div> -->
-        <div id="itemList" class="item-list"></div>
+            <!-- DASHBOARD VIEW -->
+            <section class="view" id="view-dashboard">
+                <h2 class="view-title">Overview</h2>
+                <div class="stat-grid" id="statGrid"></div>
+                <div class="dash-panel">
+                    <div class="panel-head">
+                        <h3>Needs Restocking</h3>
+                    </div>
+                    <div id="dashShoppingPreview" class="shopping-list"></div>
+                </div>
+            </section>
+
+            <!-- INVENTORY VIEW -->
+            <section class="view three-col" id="view-inventory" hidden>
+                <aside class="sidebar">
+                    <h3 class="sidebar-title">Categories</h3>
+                    <div id="sidebarCategories" class="sidebar-list"></div>
+                </aside>
+
+                <div class="inventory-panel">
+                    <div class="panel-head">
+                        <h2 id="inventoryHeading">Inventory</h2>
+                        <!-- <button class="btn-add-toggle" id="btnToggleAdd">+ Add Item</button> -->
+                    </div>
+
+                    <div class="add-form" id="addForm" hidden>
+                        <div class="form-row">
+                            <input type="text" id="itemNameInput" placeholder="Yha Daaldo Samaan" autocomplete="off">
+                            <select id="categorySelect">
+                                <option value="Vegetables">Vegetables</option>
+                                <option value="Pantry">Pantry / Staples</option>
+                                <option value="Spices">Spices</option>
+                                <option value="Dairy">Dairy</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <input type="number" id="itemQtyInput" placeholder="Qty" value="1" min="0" step="any"
+                                style="flex:1;">
+                            <select id="unitSelect" style="flex:1;">
+                                <option value="pcs">pcs (count)</option>
+                                <option value="g">g (grams)</option>
+                                <option value="L">L</option>
+                            </select>
+                            <button class="btn-add" id="btnAdd">Add Item</button>
+                        </div>
+                    </div>
+
+                    <div id="itemList" class="item-list"></div>
+                </div>
+
+                <!-- <aside class="shopping-panel">
+                    <div class="panel-head">
+                        <h3>Shopping List</h3>
+                    </div>
+                    <div id="shoppingList" class="shopping-list"></div>
+                    <button class="restock-all-btn" id="btnRestock">✅ Restock Selected</button>
+                </aside> -->
+            </section>
+
+            <!-- SHOPPING LIST (FULL) VIEW -->
+            <section class="view" id="view-shopping" hidden>
+                <div class="panel-head">
+                    <h2>Shopping List</h2>
+                    <button class="restock-all-btn small" id="btnRestockFull">✅ Restock Selected</button>
+                </div>
+                <div id="shoppingListFull" class="shopping-list full"></div>
+            </section>
+
+            <!-- CATEGORIES VIEW -->
+            <section class="view" id="view-categories" hidden>
+                <h2 class="view-title">Categories</h2>
+                <div class="category-grid" id="categoryGrid"></div>
+            </section>
+
+        </main>
     </div>
 
-    <!-- Link External JS Module -->
     <script type="module" src="script.js"></script>
-
 </body>
 
 </html>
