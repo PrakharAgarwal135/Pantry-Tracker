@@ -1,0 +1,372 @@
+:root {
+  --primary: #2e7d32;
+
+  --primary-light: #e8f5e9;
+
+  --accent: #c62828;
+
+  --warning: #e65100;
+
+  --warning-bg: #fff3e0;
+
+  --bg: #f8f9fa;
+
+  --card-bg: #ffffff;
+
+  --text: #212121;
+
+  --border: #ddd;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+
+  background-color: var(--bg);
+
+  color: var(--text);
+
+  margin: 0;
+
+  padding: 20px;
+
+  display: flex;
+
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+
+  max-width: 550px;
+}
+
+h1 {
+  text-align: center;
+
+  color: var(--primary);
+
+  margin-bottom: 20px;
+}
+
+/* Input Form */
+
+.add-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-bottom: 20px;
+
+  background: var(--card-bg);
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.form-row {
+  display: flex;
+
+  gap: 8px;
+}
+
+.add-form input,
+.add-form select {
+  padding: 10px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 6px;
+
+  font-size: 15px;
+
+  outline: none;
+}
+
+.add-form input[type="text"] {
+  flex: 2;
+}
+
+.add-form select {
+  background-color: #fff;
+}
+
+.btn-add {
+  background-color: var(--primary);
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 16px;
+
+  border-radius: 6px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+
+.btn-add:hover {
+  opacity: 0.9;
+}
+
+/* Category Filter Tabs */
+
+.filter-tabs {
+  display: flex;
+
+  gap: 6px;
+
+  margin-bottom: 15px;
+
+  overflow-x: auto;
+
+  padding-bottom: 5px;
+}
+
+.tab-btn {
+  background: #e0e0e0;
+
+  border: none;
+
+  padding: 6px 12px;
+
+  border-radius: 16px;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  font-weight: 500;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+
+  color: white;
+}
+
+.tab-btn.shopping-tab {
+  background: #fff3e0;
+
+  color: var(--warning);
+
+  border: 1px solid #ffe0b2;
+
+  font-weight: bold;
+}
+
+.tab-btn.shopping-tab.active {
+  background: var(--warning);
+
+  color: white;
+}
+
+/* List Items */
+
+.item-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.item-card {
+  background: var(--card-bg);
+
+  padding: 14px 16px;
+
+  border-radius: 12px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+
+  border-left: 4px solid transparent;
+}
+
+.item-card.low-stock {
+  border-left: 5px solid var(--warning);
+
+  background-color: #fffdfa;
+}
+
+.item-card.out-of-stock {
+  border-left: 5px solid var(--accent);
+
+  opacity: 0.75;
+}
+
+.item-details {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.item-name-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+}
+
+.item-name {
+  font-weight: 600;
+
+  font-size: 17px;
+}
+
+.item-badge {
+  font-size: 11px;
+
+  background-color: var(--primary-light);
+
+  color: var(--primary);
+
+  padding: 2px 6px;
+
+  border-radius: 4px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+}
+
+.alert-badge {
+  font-size: 11px;
+
+  padding: 2px 6px;
+
+  border-radius: 4px;
+
+  font-weight: 600;
+}
+
+.alert-badge.low {
+  background-color: var(--warning-bg);
+
+  color: var(--warning);
+}
+
+.alert-badge.out {
+  background-color: #ffebee;
+
+  color: var(--accent);
+}
+
+.item-qty {
+  font-size: 14px;
+
+  color: #666;
+}
+
+/* Action Buttons */
+
+.controls {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+}
+
+.btn-action {
+  width: 34px;
+
+  height: 34px;
+
+  border-radius: 50%;
+
+  border: none;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.btn-minus {
+  background-color: #ffebee;
+
+  color: var(--accent);
+}
+
+.btn-plus {
+  background-color: var(--primary-light);
+
+  color: var(--primary);
+}
+
+.btn-delete {
+  background-color: #f5f5f5;
+
+  color: #757575;
+
+  margin-left: 6px;
+
+  font-size: 14px;
+}
+
+.btn-action:hover {
+  opacity: 0.8;
+}
+
+.empty-state {
+  text-align: center;
+
+  color: #888;
+
+  margin-top: 20px;
+
+  font-style: italic;
+}
+
+.restock-all-btn {
+  width: 100%;
+
+  background: var(--primary);
+
+  color: white;
+
+  padding: 10px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-bottom: 15px;
+}
