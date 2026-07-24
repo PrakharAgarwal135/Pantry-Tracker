@@ -50,7 +50,7 @@ const nameInput = document.getElementById("itemNameInput");
 
 const btnAdd = document.getElementById("btnAdd");
 
-const btnRestock = document.getElementById("btnRestock");
+// const btnRestock = document.getElementById("btnRestock");
 
 const filterTabs = document.getElementById("filterTabs");
 
@@ -152,8 +152,8 @@ function setFilter(filter, element) {
 
   element.classList.add("active");
 
-  document.getElementById("shoppingHeader").style.display =
-    filter === "Shopping" ? "block" : "none";
+  //   document.getElementById("shoppingHeader").style.display =
+  //     filter === "Shopping" ? "block" : "none";
 
   renderList();
 }
@@ -297,7 +297,7 @@ categorySelect.addEventListener("change", autoSelectUnit);
 
 btnAdd.addEventListener("click", addItem);
 
-btnRestock.addEventListener("click", restockAllShoppingItems);
+// btnRestock.addEventListener("click", restockAllShoppingItems);
 
 nameInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") addItem();
@@ -333,3 +333,25 @@ document.getElementById("itemList").addEventListener("click", (e) => {
 });
 
 autoSelectUnit();
+
+// Detect Online / Offline Status
+
+const offlineBanner = document.getElementById("offlineBanner");
+
+function updateNetworkStatus() {
+  if (navigator.onLine) {
+    offlineBanner.style.display = "none";
+  } else {
+    offlineBanner.style.display = "block";
+  }
+}
+
+// Listen for browser connection changes
+
+window.addEventListener("online", updateNetworkStatus);
+
+window.addEventListener("offline", updateNetworkStatus);
+
+// Initial check on load
+
+updateNetworkStatus();

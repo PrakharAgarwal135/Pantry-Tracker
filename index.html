@@ -4,15 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Household Pantry & Grocery Tracker</title>
+    <title>Pantry Tracker</title>
     <!-- Link External CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div id="offlineBanner" class="offline-banner" style="display: none;">
+        Internet Nahi hai BHADWE.
+    </div>
 
     <div class="container">
-        <h1>🛒 Household Pantry & Grocery Tracker</h1>
+        <h1>Bhul na jana SANYAM ke hath ka Khana</h1>
 
         <!-- Add Item Form -->
         <div class="add-form">
@@ -32,7 +35,7 @@
                 <select id="unitSelect" style="flex:1;">
                     <option value="pcs">pcs (count)</option>
                     <option value="g">g (grams)</option>
-                    <option value="kg">kg</option>
+                    <!-- <option value="kg">kg</option> -->
                     <option value="pack">pack</option>
                     <option value="L">L</option>
                 </select>
@@ -51,9 +54,9 @@
         </div>
 
         <!-- Inventory Container -->
-        <div id="shoppingHeader" style="display: none;">
+        <!-- <div id="shoppingHeader" style="display: none;">
             <button class="restock-all-btn" id="btnRestock">✅ Restock All Shopping Items</button>
-        </div>
+        </div> -->
         <div id="itemList" class="item-list"></div>
     </div>
 
